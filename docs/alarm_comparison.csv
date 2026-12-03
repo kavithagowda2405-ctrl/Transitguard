@@ -1,0 +1,6 @@
+method,runs,runs_with_crossing,false_alarms,missed_alarms,mean_lead_min
+1 Air threshold,20,12,12,0,9.9
+2 Moving average,20,12,4,0,8.6
+3 Linear extrapolation,20,12,82,0,38.6
+4 Model (no door logic),20,12,4,0,6.6
+5 Model (door-aware),20,12,0,0,6.1

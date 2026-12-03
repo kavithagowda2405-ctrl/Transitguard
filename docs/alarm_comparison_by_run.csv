@@ -1,0 +1,101 @@
+false_alarms,missed,lead_s,run,scenario,method
+0,0,380.0,ajar_0,ajar,1 Air threshold
+0,0,325.0,ajar_0,ajar,2 Moving average
+4,0,2180.0,ajar_0,ajar,3 Linear extrapolation
+0,0,345.0,ajar_0,ajar,4 Model (no door logic)
+0,0,270.0,ajar_0,ajar,5 Model (door-aware)
+0,0,385.0,ajar_1,ajar,1 Air threshold
+0,0,330.0,ajar_1,ajar,2 Moving average
+3,0,2185.0,ajar_1,ajar,3 Linear extrapolation
+0,0,350.0,ajar_1,ajar,4 Model (no door logic)
+0,0,275.0,ajar_1,ajar,5 Model (door-aware)
+0,0,365.0,ajar_2,ajar,1 Air threshold
+0,0,310.0,ajar_2,ajar,2 Moving average
+5,0,2165.0,ajar_2,ajar,3 Linear extrapolation
+0,0,330.0,ajar_2,ajar,4 Model (no door logic)
+0,0,255.0,ajar_2,ajar,5 Model (door-aware)
+0,0,370.0,ajar_3,ajar,1 Air threshold
+0,0,315.0,ajar_3,ajar,2 Moving average
+6,0,1625.0,ajar_3,ajar,3 Linear extrapolation
+0,0,335.0,ajar_3,ajar,4 Model (no door logic)
+0,0,260.0,ajar_3,ajar,5 Model (door-aware)
+3,0,,door_0,door,1 Air threshold
+1,0,,door_0,door,2 Moving average
+8,0,,door_0,door,3 Linear extrapolation
+1,0,,door_0,door,4 Model (no door logic)
+0,0,,door_0,door,5 Model (door-aware)
+3,0,,door_1,door,1 Air threshold
+1,0,,door_1,door,2 Moving average
+11,0,,door_1,door,3 Linear extrapolation
+1,0,,door_1,door,4 Model (no door logic)
+0,0,,door_1,door,5 Model (door-aware)
+3,0,,door_2,door,1 Air threshold
+1,0,,door_2,door,2 Moving average
+13,0,,door_2,door,3 Linear extrapolation
+1,0,,door_2,door,4 Model (no door logic)
+0,0,,door_2,door,5 Model (door-aware)
+3,0,,door_3,door,1 Air threshold
+1,0,,door_3,door,2 Moving average
+10,0,,door_3,door,3 Linear extrapolation
+1,0,,door_3,door,4 Model (no door logic)
+0,0,,door_3,door,5 Model (door-aware)
+0,0,630.0,failure_0,failure,1 Air threshold
+0,0,540.0,failure_0,failure,2 Moving average
+1,0,2525.0,failure_0,failure,3 Linear extrapolation
+0,0,385.0,failure_0,failure,4 Model (no door logic)
+0,0,385.0,failure_0,failure,5 Model (door-aware)
+0,0,630.0,failure_1,failure,1 Air threshold
+0,0,540.0,failure_1,failure,2 Moving average
+1,0,2525.0,failure_1,failure,3 Linear extrapolation
+0,0,385.0,failure_1,failure,4 Model (no door logic)
+0,0,385.0,failure_1,failure,5 Model (door-aware)
+0,0,630.0,failure_2,failure,1 Air threshold
+0,0,545.0,failure_2,failure,2 Moving average
+1,0,2530.0,failure_2,failure,3 Linear extrapolation
+0,0,390.0,failure_2,failure,4 Model (no door logic)
+0,0,390.0,failure_2,failure,5 Model (door-aware)
+0,0,630.0,failure_3,failure,1 Air threshold
+0,0,540.0,failure_3,failure,2 Moving average
+1,0,1980.0,failure_3,failure,3 Linear extrapolation
+0,0,380.0,failure_3,failure,4 Model (no door logic)
+0,0,380.0,failure_3,failure,5 Model (door-aware)
+0,0,770.0,freeze_0,freeze,1 Air threshold
+0,0,680.0,freeze_0,freeze,2 Moving average
+1,0,2645.0,freeze_0,freeze,3 Linear extrapolation
+0,0,440.0,freeze_0,freeze,4 Model (no door logic)
+0,0,440.0,freeze_0,freeze,5 Model (door-aware)
+0,0,785.0,freeze_1,freeze,1 Air threshold
+0,0,695.0,freeze_1,freeze,2 Moving average
+1,0,2660.0,freeze_1,freeze,3 Linear extrapolation
+0,0,465.0,freeze_1,freeze,4 Model (no door logic)
+0,0,465.0,freeze_1,freeze,5 Model (door-aware)
+0,0,770.0,freeze_2,freeze,1 Air threshold
+0,0,680.0,freeze_2,freeze,2 Moving average
+1,0,2645.0,freeze_2,freeze,3 Linear extrapolation
+0,0,460.0,freeze_2,freeze,4 Model (no door logic)
+0,0,460.0,freeze_2,freeze,5 Model (door-aware)
+0,0,765.0,freeze_3,freeze,1 Air threshold
+0,0,680.0,freeze_3,freeze,2 Moving average
+1,0,2100.0,freeze_3,freeze,3 Linear extrapolation
+0,0,460.0,freeze_3,freeze,4 Model (no door logic)
+0,0,460.0,freeze_3,freeze,5 Model (door-aware)
+0,0,,normal_0,normal,1 Air threshold
+0,0,,normal_0,normal,2 Moving average
+3,0,,normal_0,normal,3 Linear extrapolation
+0,0,,normal_0,normal,4 Model (no door logic)
+0,0,,normal_0,normal,5 Model (door-aware)
+0,0,,normal_1,normal,1 Air threshold
+0,0,,normal_1,normal,2 Moving average
+2,0,,normal_1,normal,3 Linear extrapolation
+0,0,,normal_1,normal,4 Model (no door logic)
+0,0,,normal_1,normal,5 Model (door-aware)
+0,0,,normal_2,normal,1 Air threshold
+0,0,,normal_2,normal,2 Moving average
+5,0,,normal_2,normal,3 Linear extrapolation
+0,0,,normal_2,normal,4 Model (no door logic)
+0,0,,normal_2,normal,5 Model (door-aware)
+0,0,,normal_3,normal,1 Air threshold
+0,0,,normal_3,normal,2 Moving average
+4,0,,normal_3,normal,3 Linear extrapolation
+0,0,,normal_3,normal,4 Model (no door logic)
+0,0,,normal_3,normal,5 Model (door-aware)
