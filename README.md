@@ -1,55 +1,49 @@
-# TransitGuard
+## Project status
 
-Affordable ESP32-based embedded system for monitoring temperature-sensitive
-products in transport. Mini Project (BEC586), Phase-I, Dept. of ECE, GSSSIETW.
-
-## What it does
-- Records air and payload temperature and logs every lid opening
-- Estimates payload temperature from the air temperature (first-order lag)
-  and predicts the time to the 2-8 °C limit
-- Door-aware alerts compared with threshold-only alerts
-- Offline-first numbered logging with hashes, and store-and-forward sync
-
-## Status
-Software and simulation only. The hardware is not built yet.
-All results here come from synthetic data. They test the code and are not
-experimental results. τ = 1800 s is a placeholder until a real step test.
-
-## Folder structure
-| Folder | Contents |
+| Part | Status |
 |---|---|
-| `python/` | estimator, simulator, alerts, baselines, evaluation, logger, sync receiver, report |
-| `tests/` | pytest tests |
-| `firmware/` | ESP32 code (Wokwi simulation) |
-| `data/` | simulated `log_*.csv` and `events_*.csv` |
-| `docs/` | plots, slides, notes |
+| Literature study, objectives, scope | Done |
+| Estimator and time-to-limit prediction | Done, tested (31 automated tests pass) |
+| Simulator (5 scenarios x 4 runs = 20 runs) | Done |
+| Alarm comparison (5 methods) | Done, simulated data |
+| Estimator error vs. time constant (sensitivity) | Done, simulated data |
+| Offline logging, SHA-256 hashing, store-and-forward sync | Done in software |
+| Plots and sample PDF report | Done |
+| GPS (NEO-6M) | Simulated track done; hardware test planned, pending guide approval |
+| ESP32 firmware (Wokwi) | In progress |
+| Hardware build, probe calibration, step test, real experiments | Planned |
 
-## Setup (Windows PowerShell)
-```
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-```
+## Results (simulated data only)
 
-## Run
-```
-python python\simulator.py     # generate simulated data in data/
-python python\plot.py          # save plots in docs/
-pytest                         # run tests
-```
+### Alarm comparison (20 runs, 12 with a real limit crossing)
 
-## Data format
-`log.csv`: seq, epoch, t_air, t_pay, door (1 = open), t_est, ttl_s, alert
-`events.csv`: seq, epoch, event, detail
+| Method | False alarms | Missed alarms | Mean lead time |
+|---|---|---|---|
+| Air threshold | 12 | 0 | 9.9 min |
+| Moving average | 4 | 0 | 8.6 min |
+| Linear extrapolation | 82 | 0 | 38.6 min* |
+| Payload model, no door logic | 4 | 0 | 6.6 min |
+| **Payload model, door-aware** | **0** | **0** | 6.1 min |
 
-## Team
-| Member | Role |
-|---|---|
-| Kavitha K C | Simulation core (estimator, simulator) |
-| Rashmitha K N | Alerts, baselines, evaluation |
-| Likhitha R | Logging, integrity, sync |
-| Likhitha N | ESP32 firmware (Wokwi), reports |
+*Linear extrapolation raises alarms from sensor noise, so its long lead time is not a real advantage.
 
-## Limitations
-Dummy payload only, not a certified device, no claims about vaccine potency
-or safety. Results apply to our box and test conditions.
+Definitions are fixed in `python/evaluate_alarms.py`. The air threshold warns
+earlier only because air temperature changes before the payload does, so lead
+time must be read together with false alarms.
+
+### Estimator error when the time constant is wrong (true tau = 1800 s)
+
+| tau in model (s) | Mean abs error (C) | RMSE (C) | Max error (C) |
+|---|---|---|---|
+| 900 | 0.888 | 1.562 | 5.358 |
+| 1350 | 0.407 | 0.712 | 2.391 |
+| **1800** | **0.040** | **0.050** | **0.187** |
+| 2250 | 0.340 | 0.599 | 1.983 |
+| 2700 | 0.613 | 1.101 | 3.437 |
+
+## Limitations (please read)
+- All results above come from synthetic data. They test the code and are not experimental results.
+- The simulator uses the same type of model as the estimator, so it favours our method.
+- tau = 1800 s is a placeholder until a real step test is done.
+- The door-aware result depends on the hold times we chose (180 s hold, 120 s open limit) and must be confirmed with real data.
+- Dummy payload only. Not a certified device, and no claim about vaccine potency or safety.
